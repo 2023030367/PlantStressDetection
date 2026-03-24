@@ -1,0 +1,5 @@
+{
+    "Seen_Crops_Accuracy": 0.3548387096774194,
+    "Unseen_Crops_Accuracy": 0.1935483870967742,
+    "Generalization_Degradation": 0.16129032258064518
+}

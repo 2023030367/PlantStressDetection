@@ -1,0 +1,7 @@
+{
+    "MobileNet": {
+        "Size_MB": 16.26,
+        "Latency_ms": 41.07,
+        "Latency_std_ms": 0.54
+    }
+}

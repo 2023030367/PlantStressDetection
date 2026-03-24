@@ -1,0 +1,5 @@
+{
+    "OCSVM_AUC": 1.0,
+    "Isolation_Forest_AUC": 1.0,
+    "Autoencoder_AUC": 1.0
+}
