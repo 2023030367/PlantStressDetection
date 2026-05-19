@@ -8,3 +8,10 @@ stride: 8
 # 0.4 -> misses early blight patches near the leaf edge
 
 next: try per-class threshold
+
+# per-class:
+# early blight -> 0.32 works best
+# late blight  -> 0.28, anything higher misses the pale patches
+# healthy      -> 0.35 to cut false positives
+
+next: try baking these into config.yaml
