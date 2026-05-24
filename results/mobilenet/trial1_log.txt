@@ -1,0 +1,8 @@
+trial: mobilenet_v3_small, dropout 0.5, lr 1e-3, adamw
+epochs: 30 (early stop at 26)
+
+train acc:  0.958
+val acc:    0.928
+best epoch: 24
+
+default hyperparams first, will try lower dropout next
