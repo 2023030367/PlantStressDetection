@@ -1,0 +1,9 @@
+trial: mobilenet_v3_small, dropout 0.2, lr 1e-3, adamw
+epochs: 30 (early stop at 24)
+
+train acc:  0.972
+val acc:    0.941
+best epoch: 21
+
+compare with the run at dropout 0.5 -> worse, 0.928
+lower lr (3e-4) made it plateau around epoch 15, not worth it
