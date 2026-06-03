@@ -1,0 +1,10 @@
+# c sweep for the texture svm (lbp hist + rbf kernel)
+
+c      | val acc
+-------+--------
+0.1    | 0.889
+1.0    | 0.912
+10.0   | 0.918
+100.0  | 0.914
+
+10 looks fine, beyond that it starts overfitting the train folds
