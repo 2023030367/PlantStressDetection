@@ -81,6 +81,48 @@ python run_experiments.py --skip-data
 
 ---
 
+## Results (synthetic dummy data)
+
+The numbers below are from the checked-in `results/` artifacts, produced by
+`python run_experiments.py --dry-run` against `tools/generate_dummy_data.py`'s
+**synthetic** leaf images (50 per class, procedurally generated — not real
+photographed plant leaves). They demonstrate that the pipelines run
+end-to-end and produce metrics, not that any model here is accurate at
+plant disease detection. Treat this as a scaffold to plug a real, labeled
+leaf-disease dataset (e.g. PlantVillage) into — see "Known limitations"
+below.
+
+| Pipeline | Metric | Value |
+|---|---|---|
+| P1 — Texture + SVM | Accuracy / F1 | 13.1% / 0.131 |
+| P2 — MobileNetV3 | Accuracy / F1 | 24.6% / 0.230 |
+| P3 — Severity Regression | MAE / R² | 0.008 / 0.887 |
+| P4 — Anomaly Detection | OCSVM / IsoForest / AE AUC | 1.00 / 1.00 / 1.00 |
+| P5 — Entropy Drift | Mean Mahalanobis dist. (Healthy → Severe) | 3.3 → 64.3 |
+| Cross-crop generalisation | Seen / Unseen crop accuracy | 35.5% / 19.4% |
+| Robustness | Baseline / blur / noise accuracy | 24.6% / 18.0% / 23.0% |
+| Deployment (MobileNetV3) | Size / CPU latency | 16.3 MB / 41.1 ms |
+
+### Known limitations
+
+- **All metrics above are on synthetic data.** P1/P2 accuracy sitting near
+  chance level (the dummy generator currently defines classes with limited
+  separable signal) and P4's perfect 1.0 AUC are both symptoms of this —
+  synthetic anomalies are trivially separable, and synthetic in-class
+  texture apparently isn't distinctive enough for the classifiers to learn
+  from. Neither result says anything about real-world performance.
+- **No real leaf-disease dataset is wired in.** `data/raw/` is populated by
+  `tools/generate_dummy_data.py` only; there's no loader or preprocessing
+  path for a real dataset (e.g. PlantVillage, PlantDoc) yet.
+- **Cross-crop and robustness studies inherit the same synthetic-data
+  ceiling** — the accuracy drops they show (e.g. unseen-crop degradation)
+  are plausible failure modes to watch for on real data, but the magnitudes
+  aren't meaningful here.
+- Re-running `python run_experiments.py --dry-run` regenerates a fresh
+  synthetic dataset each time, so exact numbers will drift run to run.
+
+---
+
 ## Dashboard Pages
 
 | Page | Description |
